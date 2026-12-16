@@ -56,9 +56,9 @@ WITH E AS (
     JOIN dbo.Dim_Actif d ON f.ActifKey = d.ActifKey
     GROUP BY d.CodeSite
 ), S AS (
-    SELECT DISTINCT CodeSite FROM dbo.Dim_Actif
+    SELECT DISTINCT CodeSite, NomSite FROM dbo.Dim_Actif
 )
-SELECT s.CodeSite,
+SELECT s.CodeSite, s.NomSite,
        COALESCE(e.NbEvenements, 0) AS NbEvenements,
        COALESCE(a.NbAlertes, 0) AS NbAlertes,
        COALESCE(a.NbAlertesRapprochees, 0) AS NbAlertesRapprochees
@@ -131,7 +131,7 @@ GO
 
 -- Q8 : analyse des alertes par site (moyennes et rapprochement).
 -- AVG ignore les NULL ; aucune durée manquante n'est remplacée par zéro.
-SELECT d.CodeSite, COUNT(*) AS NbAlertes,
+SELECT d.CodeSite, d.NomSite, COUNT(*) AS NbAlertes,
        CAST(AVG(f.ScoreRisque) AS DECIMAL(10,2)) AS ScoreRisqueMoyen,
        CAST(AVG(CAST(f.DureeAnalyseMin AS DECIMAL(10,2)))
             AS DECIMAL(10,2)) AS DureeMoyenneAnalyse,
@@ -139,7 +139,7 @@ SELECT d.CodeSite, COUNT(*) AS NbAlertes,
             NULLIF(COUNT(*), 0) AS DECIMAL(5,2)) AS TauxRapprochement
 FROM dbo.Fact_Alerte f
 JOIN dbo.Dim_Actif d ON f.ActifKey = d.ActifKey
-GROUP BY d.CodeSite
+GROUP BY d.CodeSite, d.NomSite
 ORDER BY d.CodeSite;
 GO
 
