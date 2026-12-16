@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost_MSSQLSERVER01.OLTP_Cybersecurite"
+  DTS:DTSID="{31F5DC10-D0BD-4566-9440-B63AC09B303C}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost\MSSQLSERVER01;Initial Catalog=OLTP_Cybersecurite;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL_Cybersecurite-{31F5DC10-D0BD-4566-9440-B63AC09B303C}localhost\MSSQLSERVER01.OLTP_Cybersecurite;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

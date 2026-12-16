@@ -1,0 +1,270 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="e08721d3-068e-447c-8875-a7b6fde4535b" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Dim Actif</ID>
+  <Name>Dim Actif</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-73" scrolltop="-7594" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="3678" y="20188" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Actif" left="-6" top="-106" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3493" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000a50d000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Actif" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-73</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-7594</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>-6</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>-106</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="126">
+            <Shape Id="Actif Key" Expanded="true">
+              <Attributes>
+                <Attribute Id="Actif Key" />
+                <Attribute Id="Code Actif" />
+                <Attribute Id="Est Courant" />
+                <Attribute Id="Localisation" />
+                <Attribute Id="Nom Actif" />
+                <Attribute Id="Type Actif" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+            <Shape Id="Nom Site" Expanded="false">
+              <Attributes>
+                <Attribute Id="Nom Site" />
+              </Attributes>
+              <Position x="182" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="1b2b4cba-03f3-4397-9104-bcc63bc835ce">
+    <DataSourceViewID>DSV_Cybersecurite</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="271ad145-69aa-4e5d-b2ee-44e9782089af">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="d434b5e7-e7cf-4218-8e32-2c0581aafbb8">
+      <ID>Actif Key</ID>
+      <Name>Version Actif</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c5fa1a3b-14a3-4c27-9d31-10c8984d95c5">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="aa2ddfb8-1c05-4bcb-8b38-23abd79fd7e6">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>ActifKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="99d02ce9-3c04-414c-ac74-7d36de6f9876">
+          <AttributeID>Code Actif</AttributeID>
+          <Name>Code Actif</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="1f89e535-f370-4235-8311-65761af98d38">
+          <AttributeID>Nom Actif</AttributeID>
+          <Name>Nom Actif</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="633f9deb-ebc1-4a8b-8641-8867554cc4c0">
+          <AttributeID>Type Actif</AttributeID>
+          <Name>Type Actif</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3fd979ee-2f08-4a4a-b046-960234afde12">
+          <AttributeID>Nom Site</AttributeID>
+          <Name>Site</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="62c9aabc-97f3-4bbf-bccc-70e3161bf20b">
+          <AttributeID>Localisation</AttributeID>
+          <Name>Localisation</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3611df58-da3a-4fea-8f19-6c9ccbb39038">
+          <AttributeID>Est Courant</AttributeID>
+          <Name>Est Courant</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="84a3b2f0-5a2f-40b4-84e5-cdf6b4c3a8dc">
+      <ID>Code Actif</ID>
+      <Name>Code Actif</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3a461dac-f96a-4598-a401-5ddfb952808d">
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4881c855-91c9-4721-ba7b-8ced36aa064d">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>CodeActif</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="c33471f0-f92b-40ab-b219-26664a21b73b">
+      <ID>Nom Actif</ID>
+      <Name>Nom Actif</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="cbea6d64-2806-42e4-abe8-d21cac089d96">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ea161729-01aa-4f71-bbbd-b8d203c3965c">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>NomActif</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="b449ee59-5ff2-4f75-add7-232318aa7374">
+      <ID>Type Actif</ID>
+      <Name>Type Actif</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="0ca08a4f-81c4-4e24-9049-84469e68d6ca">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="53b0123a-4415-476d-a264-d944efdebd61">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>TypeActif</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="53055f88-f37d-43b3-8cfc-ce7b7fbf5908">
+      <ID>Nom Site</ID>
+      <Name>Site</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3167cfa3-e366-42cc-adab-c941033b1319">
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="00b765c7-a18a-495b-8351-3bd4c05a05ee">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>CodeSite</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="02efcc70-71ec-49e8-8dce-ade374d19b62">
+      <ID>Localisation</ID>
+      <Name>Localisation</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="883a3092-c9f9-4420-a9f1-4ec318315f2b">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="7f9d72ba-d04b-40fe-8c92-54ca602bb3a1">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>Localisation</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4f8ac8ca-bf74-4d8c-b0c8-22342f43f773">
+      <ID>Est Courant</ID>
+      <Name>Est Courant</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="f2931290-93bf-4a03-b3f3-0857e83ddbb6">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e2e35660-da07-4a23-bb1f-37810f9ccb26">
+            <TableID>dbo_Dim_Actif</TableID>
+            <ColumnID>EstCourant</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="6e71fb7c-fb57-4a5f-98dc-9f038b0430d7">
+      <ID>Hiérarchie</ID>
+      <Name>Géographie</Name>
+      <Levels>
+        <Level dwd:design-time-name="f8dfd6b1-2f17-407d-9663-b7868813eb8f">
+          <ID>Site</ID>
+          <Name>Site</Name>
+          <SourceAttributeID>Nom Site</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="c0921402-1c7d-4a76-82ab-3f04dbb3a0a8">
+          <ID>Version Actif</ID>
+          <Name>Version Actif</Name>
+          <SourceAttributeID>Actif Key</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

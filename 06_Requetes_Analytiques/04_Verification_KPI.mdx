@@ -1,0 +1,44 @@
+﻿// Projet BI : Analyse des événements de cybersécurité
+// Vérification des mesures calculées et des quatre KPI du cube.
+// Dans SSMS, se connecter à Analysis Services, sélectionner le catalogue
+// Cube_Cybersecurite et exécuter les deux requêtes séparément.
+
+// 1. Vérification des cinq mesures calculées permanentes.
+SELECT
+{
+    [Measures].[Taux de rapprochement],
+    [Measures].[Score de risque moyen],
+    [Measures].[Durée moyenne analyse],
+    [Measures].[Taux de traitement],
+    [Measures].[Taux événements critiques]
+} ON COLUMNS
+FROM [Cube_Cybersecurite];
+
+// 2. Vérification des valeurs, objectifs et statuts des quatre KPI.
+SELECT
+{
+    KPIValue("KPI Taux de rapprochement"),
+    KPIGoal("KPI Taux de rapprochement"),
+    KPIStatus("KPI Taux de rapprochement"),
+
+    KPIValue("KPI Taux de traitement"),
+    KPIGoal("KPI Taux de traitement"),
+    KPIStatus("KPI Taux de traitement"),
+
+    KPIValue("KPI Durée moyenne analyse"),
+    KPIGoal("KPI Durée moyenne analyse"),
+    KPIStatus("KPI Durée moyenne analyse"),
+
+    KPIValue("KPI Taux événements critiques"),
+    KPIGoal("KPI Taux événements critiques"),
+    KPIStatus("KPI Taux événements critiques")
+} ON COLUMNS
+FROM [Cube_Cybersecurite];
+
+// Résultats observés après le test SCD2 et le chargement incrémental :
+// Rapprochement : 58,16 %, objectif 80 %, statut -1.
+// Traitement : 70,49 %, objectif 90 %, statut 0.
+// Durée moyenne : 53,75 min, objectif 45 min, statut 0.
+// Événements critiques : 11,48 %, objectif 10 %, statut 0.
+// Statuts : -1 = rouge, 0 = intermédiaire, 1 = vert.
+// Les objectifs sont ceux du cube ; les valeurs dépendent des données.

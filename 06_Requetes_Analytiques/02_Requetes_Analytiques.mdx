@@ -1,0 +1,110 @@
+﻿// Projet BI : Analyse des événements de cybersécurité
+// Neuf analyses du cube multidimensionnel Cube_Cybersecurite.
+// Dans SSMS, se connecter à Analysis Services, sélectionner le catalogue
+// Cube_Cybersecurite et exécuter chaque bloc séparément (une requête à la fois).
+
+// Q1 : bilan global.
+SELECT
+{
+    [Measures].[Nombre événements],
+    [Measures].[Nombre alertes],
+    [Measures].[Nombre alertes rapprochées]
+} ON COLUMNS
+FROM [Cube_Cybersecurite];
+
+// Q2 : évolution mensuelle.
+SELECT
+{
+    [Measures].[Nombre événements],
+    [Measures].[Nombre alertes],
+    [Measures].[Nombre alertes rapprochées]
+} ON COLUMNS,
+NON EMPTY [Dim Date].[Mois].[Mois].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite];
+
+// Q3 : analyse par site.
+SELECT
+{
+    [Measures].[Nombre événements],
+    [Measures].[Nombre alertes],
+    [Measures].[Nombre alertes rapprochées]
+} ON COLUMNS,
+NON EMPTY [Dim Actif].[Site].[Site].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite];
+
+// Q4 : événements par catégorie et sévérité.
+SELECT
+NON EMPTY [Dim Severite].[Sévérité].[Sévérité].MEMBERS ON COLUMNS,
+NON EMPTY [Dim Categorie Evenement].[Catégorie événement].[Catégorie événement].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite]
+WHERE ([Measures].[Nombre événements]);
+
+// Q5 : événements par statut de traitement et pourcentage du total.
+WITH MEMBER [Measures].[Pourcentage événements] AS
+    IIF(
+        ([Measures].[Nombre événements],
+         [Dim Statut Traitement].[Statut traitement].DefaultMember) = 0,
+        NULL,
+        [Measures].[Nombre événements] /
+        ([Measures].[Nombre événements],
+         [Dim Statut Traitement].[Statut traitement].DefaultMember)
+    ),
+    FORMAT_STRING = "0.00%"
+SELECT
+{
+    [Measures].[Nombre événements],
+    [Measures].[Pourcentage événements]
+} ON COLUMNS,
+NON EMPTY [Dim Statut Traitement].[Statut traitement].[Statut traitement].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite];
+
+// Q6 : alertes et taux de rapprochement par outil.
+// La mesure permanente remplace le calcul temporaire de la première analyse.
+SELECT
+{
+    [Measures].[Nombre alertes],
+    [Measures].[Nombre alertes rapprochées],
+    [Measures].[Taux de rapprochement]
+} ON COLUMNS,
+NON EMPTY [Dim Outil].[Outil].[Outil].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite];
+
+// Q7 : cinq actifs ayant le plus d'événements.
+SELECT
+{
+    [Measures].[Nombre événements],
+    [Measures].[Nombre alertes],
+    [Measures].[Nombre alertes rapprochées]
+} ON COLUMNS,
+TOPCOUNT(
+    NONEMPTY(
+        [Dim Actif].[Code Actif].[Code Actif].MEMBERS,
+        [Measures].[Nombre événements]
+    ),
+    5,
+    [Measures].[Nombre événements]
+) ON ROWS
+FROM [Cube_Cybersecurite];
+
+// Q8 : analyse des alertes par site.
+// Les trois mesures calculées sont désormais définies dans le cube.
+SELECT
+{
+    [Measures].[Nombre alertes],
+    [Measures].[Score de risque moyen],
+    [Measures].[Durée moyenne analyse],
+    [Measures].[Taux de rapprochement]
+} ON COLUMNS,
+NON EMPTY [Dim Actif].[Site].[Site].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite];
+
+// Q9 : vérification du changement de site (SCD2) de AST-001.
+SELECT
+{
+    [Measures].[Nombre événements],
+    [Measures].[Nombre alertes],
+    [Measures].[Nombre alertes rapprochées]
+} ON COLUMNS,
+NON EMPTY [Dim Actif].[Site].[Site].MEMBERS ON ROWS
+FROM [Cube_Cybersecurite]
+WHERE ([Dim Actif].[Code Actif].&[AST-001]);

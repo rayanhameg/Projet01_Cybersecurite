@@ -1,0 +1,29 @@
+# Fichiers temporaires Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.scc
+
+# Fichiers locaux et temporaires
+*.tmp
+*.log
+*.cache
+*.bak
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Secrets locaux éventuels
+.env
+.env.local
+*.pfx
+*.p12
+
+# Conserver les sources SSIS / SSAS, scripts SQL et MDX,
+# fichiers CSV, rapports PDF, modèles et fichiers Power BI.

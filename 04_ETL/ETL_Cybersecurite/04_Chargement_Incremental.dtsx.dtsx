@@ -1,0 +1,476 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/15/2026 5:19:33 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-4AJUG7S"
+  DTS:CreatorName="DESKTOP-4AJUG7S\rayan"
+  DTS:DTSID="{F268B1C3-45AF-4F49-A702-295C82E3B028}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="04_Chargement_Incremental dtsx"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{C597BD1A-218E-417E-8D43-0C1EBD039D78}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{32266A15-838C-4CB4-ADFA-82248DA059DB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DateEffetChangement">
+      <DTS:VariableValue
+        DTS:DataType="8">2026-07-01</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{877EDC38-DC41-4857-AF8F-C431B76D55E1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IDExecution">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1E2EF16C-FA56-47F8-A905-1D868C30AFE6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbHistoriquesAvant">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A1FAB031-820D-47F3-BE49-1C10930EEDF2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesAvant">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6E7BC8A1-0CEC-447A-867D-001821B50D2A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbVersionsAvant">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Actualisation Dimensions Reference"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{C7EA292A-AA6C-4A17-85DD-FBD7C5743BDB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualisation Dimensions Reference"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{94773134-E423-4E34-827D-DC199F579B01}"
+          SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- 1. Nouvelles categories d'evenements&#xA;INSERT INTO dbo.Dim_CategorieEvenement (LibelleCategorie)&#xA;SELECT DISTINCT o.libelleCategorie&#xA;FROM ODS_Cybersecurite.dbo.ods_CategorieEvenement o&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_CategorieEvenement d&#xA;    WHERE d.LibelleCategorie = o.libelleCategorie&#xA;);&#xA;&#xA;-- 2. Nouvelles severites&#xA;INSERT INTO dbo.Dim_Severite (LibelleSeverite)&#xA;SELECT DISTINCT o.libelleSeverite&#xA;FROM ODS_Cybersecurite.dbo.ods_Severite o&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Severite d&#xA;    WHERE d.LibelleSeverite = o.libelleSeverite&#xA;);&#xA;&#xA;-- 3. Nouveaux statuts de traitement&#xA;INSERT INTO dbo.Dim_StatutTraitement (LibelleStatut)&#xA;SELECT DISTINCT o.libelleStatut&#xA;FROM ODS_Cybersecurite.dbo.ods_StatutTraitement o&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_StatutTraitement d&#xA;    WHERE d.LibelleStatut = o.libelleStatut&#xA;);&#xA;&#xA;-- 4. Nouveaux outils&#xA;INSERT INTO dbo.Dim_Outil (NomOutil)&#xA;SELECT DISTINCT o.Outil&#xA;FROM ODS_Cybersecurite.dbo.ods_Alerte o&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Outil d&#xA;    WHERE d.NomOutil = o.Outil&#xA;);&#xA;&#xA;-- 5. Nouvelles categories d'alertes&#xA;INSERT INTO dbo.Dim_CategorieAlerte (LibelleCategorieAlerte)&#xA;SELECT DISTINCT o.CategorieAlerte&#xA;FROM ODS_Cybersecurite.dbo.ods_Alerte o&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_CategorieAlerte d&#xA;    WHERE d.LibelleCategorieAlerte = o.CategorieAlerte&#xA;);&#xA;&#xA;-- 6. Nouveaux statuts d'alertes&#xA;INSERT INTO dbo.Dim_StatutAlerte (LibelleStatutAlerte)&#xA;SELECT DISTINCT o.StatutAlerte&#xA;FROM ODS_Cybersecurite.dbo.ods_Alerte o&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_StatutAlerte d&#xA;    WHERE d.LibelleStatutAlerte = o.StatutAlerte&#xA;);&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Actualisation Dim_Actif SCD2"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{2C8C4738-12CC-4B3E-8F7E-9E2A15F2A094}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualisation Dim_Actif SCD2"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{94773134-E423-4E34-827D-DC199F579B01}"
+          SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;&#xA;DECLARE @DateEffet DATE = CONVERT(DATE, ?, 23);&#xA;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- 1. Mise a jour SCD1 du nom et du type&#xA;UPDATE d&#xA;SET&#xA;    d.NomActif = a.nomActif,&#xA;    d.TypeActif = a.typeActif&#xA;FROM dbo.Dim_Actif d&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Actif a&#xA;    ON d.CodeActif = a.codeActif&#xA;WHERE d.NomActif &lt;&gt; a.nomActif&#xA;   OR d.TypeActif &lt;&gt; a.typeActif;&#xA;&#xA;&#xA;-- 2. Verification de la date du changement&#xA;IF EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Actif d&#xA;    INNER JOIN ODS_Cybersecurite.dbo.ods_Actif a&#xA;        ON d.CodeActif = a.codeActif&#xA;    INNER JOIN ODS_Cybersecurite.dbo.ods_Site s&#xA;        ON a.IDSite = s.IDSite&#xA;    WHERE d.EstCourant = 1&#xA;      AND (&#xA;          d.CodeSite &lt;&gt; s.codeSite&#xA;          OR d.NomSite &lt;&gt; s.nomSite&#xA;          OR d.Localisation &lt;&gt; s.localisation&#xA;      )&#xA;      AND @DateEffet &lt;= d.DateDebutValidite&#xA;)&#xA;BEGIN&#xA;    THROW 50001, 'Date de changement invalide', 1;&#xA;END;&#xA;&#xA;&#xA;-- 3. Cloture des anciennes versions&#xA;UPDATE d&#xA;SET&#xA;    d.DateFinValidite = @DateEffet,&#xA;    d.EstCourant = 0&#xA;FROM dbo.Dim_Actif d&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Actif a&#xA;    ON d.CodeActif = a.codeActif&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Site s&#xA;    ON a.IDSite = s.IDSite&#xA;WHERE d.EstCourant = 1&#xA;  AND (&#xA;      d.CodeSite &lt;&gt; s.codeSite&#xA;      OR d.NomSite &lt;&gt; s.nomSite&#xA;      OR d.Localisation &lt;&gt; s.localisation&#xA;  );&#xA;&#xA;&#xA;-- 4. Insertion des nouvelles versions&#xA;-- et des nouveaux actifs&#xA;INSERT INTO dbo.Dim_Actif (&#xA;    CodeActif,&#xA;    NomActif,&#xA;    TypeActif,&#xA;    CodeSite,&#xA;    NomSite,&#xA;    Localisation,&#xA;    DateDebutValidite,&#xA;    DateFinValidite,&#xA;    EstCourant&#xA;)&#xA;SELECT&#xA;    a.codeActif,&#xA;    a.nomActif,&#xA;    a.typeActif,&#xA;    s.codeSite,&#xA;    s.nomSite,&#xA;    s.localisation,&#xA;    @DateEffet,&#xA;    NULL,&#xA;    1&#xA;FROM ODS_Cybersecurite.dbo.ods_Actif a&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Site s&#xA;    ON a.IDSite = s.IDSite&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Actif d&#xA;    WHERE d.CodeActif = a.codeActif&#xA;      AND d.EstCourant = 1&#xA;);&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::DateEffetChangement"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="10" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Actualisation Dim_Date"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{57D1255D-630F-4CCD-ADC5-7953FF1C9407}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualisation Dim_Date"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{94773134-E423-4E34-827D-DC199F579B01}"
+          SQLTask:SqlStatementSource="-- Extraction des dates distinctes de l'ODS&#xA;WITH Dates AS (&#xA;    SELECT CAST(dateHeureEvenement AS DATE) AS DateComplete&#xA;    FROM ODS_Cybersecurite.dbo.ods_EvenementSecurite&#xA;&#xA;    UNION&#xA;&#xA;    SELECT DateAlerte&#xA;    FROM ODS_Cybersecurite.dbo.ods_Alerte&#xA;)&#xA;&#xA;-- Insertion uniquement des nouvelles dates&#xA;INSERT INTO dbo.Dim_Date (&#xA;    DateKey,&#xA;    DateComplete,&#xA;    Jour,&#xA;    NumMois,&#xA;    NomMois,&#xA;    Trimestre,&#xA;    Annee,&#xA;    MoisKey,&#xA;    TrimestreKey&#xA;)&#xA;SELECT&#xA;    CAST(CONVERT(CHAR(8), DateComplete, 112) AS INT),&#xA;    DateComplete,&#xA;    CAST(DAY(DateComplete) AS TINYINT),&#xA;    CAST(MONTH(DateComplete) AS TINYINT),&#xA;    CAST(FORMAT(DateComplete, 'MMMM', 'fr-FR')&#xA;        AS NVARCHAR(15)),&#xA;    CAST(DATEPART(QUARTER, DateComplete) AS TINYINT),&#xA;    CAST(YEAR(DateComplete) AS SMALLINT),&#xA;    YEAR(DateComplete) * 100 + MONTH(DateComplete),&#xA;    YEAR(DateComplete) * 10&#xA;        + DATEPART(QUARTER, DateComplete)&#xA;FROM Dates d&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Date dd&#xA;    WHERE dd.DateComplete = d.DateComplete&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Actualisation Fact_Alerte"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{5C858A55-50BD-4B62-91ED-A7CFF310F664}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualisation Fact_Alerte"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{94773134-E423-4E34-827D-DC199F579B01}"
+          SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- 1. Actualisation des alertes existantes&#xA;UPDATE f&#xA;SET&#xA;    f.ScoreRisque = a.ScoreRisque,&#xA;    f.DureeAnalyseMin = a.DureeAnalyseMin,&#xA;    f.StatutAlerteKey = ds.StatutAlerteKey,&#xA;    f.RefEvenement = a.RefEvenement,&#xA;    f.EstRapprochee = a.EstRapprochee&#xA;&#xA;FROM dbo.Fact_Alerte f&#xA;&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Alerte a&#xA;    ON f.RefAlerte = a.RefAlerte&#xA;&#xA;INNER JOIN dbo.Dim_StatutAlerte ds&#xA;    ON ds.LibelleStatutAlerte = a.StatutAlerte&#xA;&#xA;WHERE EXISTS (&#xA;    SELECT&#xA;        a.ScoreRisque,&#xA;        a.DureeAnalyseMin,&#xA;        ds.StatutAlerteKey,&#xA;        a.RefEvenement,&#xA;        a.EstRapprochee&#xA;&#xA;    EXCEPT&#xA;&#xA;    SELECT&#xA;        f.ScoreRisque,&#xA;        f.DureeAnalyseMin,&#xA;        f.StatutAlerteKey,&#xA;        f.RefEvenement,&#xA;        f.EstRapprochee&#xA;);&#xA;&#xA;&#xA;-- 2. Insertion des nouvelles alertes&#xA;INSERT INTO dbo.Fact_Alerte (&#xA;    RefAlerte,&#xA;    DateKey,&#xA;    ActifKey,&#xA;    OutilKey,&#xA;    CategorieAlerteKey,&#xA;    StatutAlerteKey,&#xA;    RefEvenement,&#xA;    ScoreRisque,&#xA;    DureeAnalyseMin,&#xA;    EstRapprochee&#xA;)&#xA;SELECT&#xA;    a.RefAlerte,&#xA;    dd.DateKey,&#xA;    da.ActifKey,&#xA;    do.OutilKey,&#xA;    dc.CategorieAlerteKey,&#xA;    ds.StatutAlerteKey,&#xA;    a.RefEvenement,&#xA;    a.ScoreRisque,&#xA;    a.DureeAnalyseMin,&#xA;    a.EstRapprochee&#xA;&#xA;FROM ODS_Cybersecurite.dbo.ods_Alerte a&#xA;&#xA;INNER JOIN dbo.Dim_Date dd&#xA;    ON dd.DateComplete = a.DateAlerte&#xA;&#xA;INNER JOIN dbo.Dim_Actif da&#xA;    ON da.CodeActif = a.CodeActif&#xA;    AND dd.DateComplete &gt;= da.DateDebutValidite&#xA;    AND (&#xA;        da.DateFinValidite IS NULL&#xA;        OR dd.DateComplete &lt; da.DateFinValidite&#xA;    )&#xA;&#xA;INNER JOIN dbo.Dim_Outil do&#xA;    ON do.NomOutil = a.Outil&#xA;&#xA;INNER JOIN dbo.Dim_CategorieAlerte dc&#xA;    ON dc.LibelleCategorieAlerte = a.CategorieAlerte&#xA;&#xA;INNER JOIN dbo.Dim_StatutAlerte ds&#xA;    ON ds.LibelleStatutAlerte = a.StatutAlerte&#xA;&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Fact_Alerte f&#xA;    WHERE f.RefAlerte = a.RefAlerte&#xA;);&#xA;&#xA;COMMIT TRANSACTION;SET XACT_ABORT ON;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- 1. Actualisation des alertes existantes&#xA;UPDATE f&#xA;SET&#xA;    f.ScoreRisque = a.ScoreRisque,&#xA;    f.DureeAnalyseMin = a.DureeAnalyseMin,&#xA;    f.StatutAlerteKey = ds.StatutAlerteKey,&#xA;    f.RefEvenement = a.RefEvenement,&#xA;    f.EstRapprochee = a.EstRapprochee&#xA;&#xA;FROM dbo.Fact_Alerte f&#xA;&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Alerte a&#xA;    ON f.RefAlerte = a.RefAlerte&#xA;&#xA;INNER JOIN dbo.Dim_StatutAlerte ds&#xA;    ON ds.LibelleStatutAlerte = a.StatutAlerte&#xA;&#xA;WHERE EXISTS (&#xA;    SELECT&#xA;        a.ScoreRisque,&#xA;        a.DureeAnalyseMin,&#xA;        ds.StatutAlerteKey,&#xA;        a.RefEvenement,&#xA;        a.EstRapprochee&#xA;&#xA;    EXCEPT&#xA;&#xA;    SELECT&#xA;        f.ScoreRisque,&#xA;        f.DureeAnalyseMin,&#xA;        f.StatutAlerteKey,&#xA;        f.RefEvenement,&#xA;        f.EstRapprochee&#xA;);&#xA;&#xA;&#xA;-- 2. Insertion des nouvelles alertes&#xA;INSERT INTO dbo.Fact_Alerte (&#xA;    RefAlerte,&#xA;    DateKey,&#xA;    ActifKey,&#xA;    OutilKey,&#xA;    CategorieAlerteKey,&#xA;    StatutAlerteKey,&#xA;    RefEvenement,&#xA;    ScoreRisque,&#xA;    DureeAnalyseMin,&#xA;    EstRapprochee&#xA;)&#xA;SELECT&#xA;    a.RefAlerte,&#xA;    dd.DateKey,&#xA;    da.ActifKey,&#xA;    do.OutilKey,&#xA;    dc.CategorieAlerteKey,&#xA;    ds.StatutAlerteKey,&#xA;    a.RefEvenement,&#xA;    a.ScoreRisque,&#xA;    a.DureeAnalyseMin,&#xA;    a.EstRapprochee&#xA;&#xA;FROM ODS_Cybersecurite.dbo.ods_Alerte a&#xA;&#xA;INNER JOIN dbo.Dim_Date dd&#xA;    ON dd.DateComplete = a.DateAlerte&#xA;&#xA;INNER JOIN dbo.Dim_Actif da&#xA;    ON da.CodeActif = a.CodeActif&#xA;    AND dd.DateComplete &gt;= da.DateDebutValidite&#xA;    AND (&#xA;        da.DateFinValidite IS NULL&#xA;        OR dd.DateComplete &lt; da.DateFinValidite&#xA;    )&#xA;&#xA;INNER JOIN dbo.Dim_Outil do&#xA;    ON do.NomOutil = a.Outil&#xA;&#xA;INNER JOIN dbo.Dim_CategorieAlerte dc&#xA;    ON dc.LibelleCategorieAlerte = a.CategorieAlerte&#xA;&#xA;INNER JOIN dbo.Dim_StatutAlerte ds&#xA;    ON ds.LibelleStatutAlerte = a.StatutAlerte&#xA;&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Fact_Alerte f&#xA;    WHERE f.RefAlerte = a.RefAlerte&#xA;);&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Actualisation Fact_Evenement"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{4952C0D3-BBFB-426D-962A-1717AAEC24A2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualisation Fact_Evenement"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{94773134-E423-4E34-827D-DC199F579B01}"
+          SQLTask:SqlStatementSource="SET XACT_ABORT ON;&#xA;BEGIN TRANSACTION;&#xA;&#xA;-- 1. Actualisation du statut des evenements existants&#xA;UPDATE f&#xA;SET f.StatutTraitementKey = ds.StatutTraitementKey&#xA;FROM dbo.Fact_Evenement f&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_EvenementSecurite e&#xA;    ON f.RefEvenement = e.refEvenement&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_StatutTraitement s&#xA;    ON e.IDStatut = s.IDStatut&#xA;INNER JOIN dbo.Dim_StatutTraitement ds&#xA;    ON s.libelleStatut = ds.LibelleStatut&#xA;WHERE f.StatutTraitementKey &lt;&gt; ds.StatutTraitementKey;&#xA;&#xA;&#xA;-- 2. Insertion des nouveaux evenements&#xA;INSERT INTO dbo.Fact_Evenement (&#xA;    RefEvenement,&#xA;    DateKey,&#xA;    ActifKey,&#xA;    CategorieEvenementKey,&#xA;    SeveriteKey,&#xA;    StatutTraitementKey&#xA;)&#xA;SELECT&#xA;    e.refEvenement,&#xA;    dd.DateKey,&#xA;    da.ActifKey,&#xA;    dc.CategorieEvenementKey,&#xA;    dv.SeveriteKey,&#xA;    ds.StatutTraitementKey&#xA;&#xA;FROM ODS_Cybersecurite.dbo.ods_EvenementSecurite e&#xA;&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Actif a&#xA;    ON e.IDActif = a.IDActif&#xA;&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_CategorieEvenement c&#xA;    ON e.IDCategorie = c.IDCategorie&#xA;&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_Severite v&#xA;    ON e.IDSeverite = v.IDSeverite&#xA;&#xA;INNER JOIN ODS_Cybersecurite.dbo.ods_StatutTraitement s&#xA;    ON e.IDStatut = s.IDStatut&#xA;&#xA;INNER JOIN dbo.Dim_Date dd&#xA;    ON dd.DateComplete = CAST(e.dateHeureEvenement AS DATE)&#xA;&#xA;INNER JOIN dbo.Dim_Actif da&#xA;    ON da.CodeActif = a.codeActif&#xA;    AND dd.DateComplete &gt;= da.DateDebutValidite&#xA;    AND (&#xA;        da.DateFinValidite IS NULL&#xA;        OR dd.DateComplete &lt; da.DateFinValidite&#xA;    )&#xA;&#xA;INNER JOIN dbo.Dim_CategorieEvenement dc&#xA;    ON dc.LibelleCategorie = c.libelleCategorie&#xA;&#xA;INNER JOIN dbo.Dim_Severite dv&#xA;    ON dv.LibelleSeverite = v.libelleSeverite&#xA;&#xA;INNER JOIN dbo.Dim_StatutTraitement ds&#xA;    ON ds.LibelleStatut = s.libelleStatut&#xA;&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Fact_Evenement f&#xA;    WHERE f.RefEvenement = e.refEvenement&#xA;);&#xA;&#xA;COMMIT TRANSACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Debut Journal"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{46BC5DB5-528B-4BAB-B1D3-D32938697D4C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Debut Journal"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B0CE1D71-59AB-426C-A97D-F57254258EE8}"
+          SQLTask:SqlStatementSource="-- Initialisation du journal incremental&#xA;INSERT INTO dbo.etl_Journal (&#xA;    NomPackage,&#xA;    NomTraitement&#xA;)&#xA;VALUES (&#xA;    N'04_Chargement_Incremental',&#xA;    N'Actualisation incrementale et SCD2'&#xA;);&#xA;&#xA;-- Recuperation de l'identifiant et des effectifs initiaux&#xA;SELECT&#xA;    CAST(SCOPE_IDENTITY() AS INT) AS IDExecution,&#xA;&#xA;    (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Date)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Actif)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_CategorieEvenement)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Severite)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_StatutTraitement)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Outil)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_CategorieAlerte)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_StatutAlerte)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Fact_Evenement)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Fact_Alerte)&#xA;    AS NbLignesAvant,&#xA;&#xA;    (SELECT COUNT(*)&#xA;     FROM DW_Cybersecurite.dbo.Dim_Actif)&#xA;    AS NbVersionsAvant,&#xA;&#xA;    (SELECT COUNT(*)&#xA;     FROM DW_Cybersecurite.dbo.Dim_Actif&#xA;     WHERE EstCourant = 0)&#xA;    AS NbHistoriquesAvant;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::IDExecution" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::NbLignesAvant" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="2"
+            SQLTask:DtsVariableName="User::NbVersionsAvant" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="3"
+            SQLTask:DtsVariableName="User::NbHistoriquesAvant" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fin Journal"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{26AE8A57-7F7F-43EA-9587-EA9BEDBD4954}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fin Journal"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B0CE1D71-59AB-426C-A97D-F57254258EE8}"
+          SQLTask:SqlStatementSource="DECLARE @NbLignesAvant INT = ?;&#xA;DECLARE @NbVersionsAvant INT = ?;&#xA;DECLARE @NbHistoriquesAvant INT = ?;&#xA;DECLARE @DateEffet DATE = CONVERT(DATE, ?, 23);&#xA;DECLARE @IDExecution INT = ?;&#xA;&#xA;-- Calcul des effectifs apres actualisation&#xA;DECLARE @NbLignesApres INT =&#xA;    (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Date)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Actif)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_CategorieEvenement)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Severite)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_StatutTraitement)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_Outil)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_CategorieAlerte)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Dim_StatutAlerte)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Fact_Evenement)&#xA;    + (SELECT COUNT(*) FROM DW_Cybersecurite.dbo.Fact_Alerte);&#xA;&#xA;DECLARE @NbVersionsApres INT =&#xA;    (SELECT COUNT(*)&#xA;     FROM DW_Cybersecurite.dbo.Dim_Actif);&#xA;&#xA;DECLARE @NbHistoriquesApres INT =&#xA;    (SELECT COUNT(*)&#xA;     FROM DW_Cybersecurite.dbo.Dim_Actif&#xA;     WHERE EstCourant = 0);&#xA;&#xA;-- Finalisation du journal&#xA;UPDATE dbo.etl_Journal&#xA;SET&#xA;    DateFin = SYSDATETIME(),&#xA;    StatutExecution = N'Succès',&#xA;&#xA;    NbExtraits =&#xA;        (SELECT COUNT(*) FROM dbo.ods_EvenementSecurite)&#xA;        + (SELECT COUNT(*) FROM dbo.ods_Alerte),&#xA;&#xA;    NbCharges = @NbLignesApres - @NbLignesAvant,&#xA;&#xA;    NbInseres = @NbLignesApres - @NbLignesAvant,&#xA;&#xA;    NbVersionsCreees =&#xA;        @NbVersionsApres - @NbVersionsAvant,&#xA;&#xA;    NbVersionsCloturees =&#xA;        @NbHistoriquesApres - @NbHistoriquesAvant,&#xA;&#xA;    DateEffetChangement = @DateEffet,&#xA;&#xA;    Message = N'Chargement incremental termine. Compteurs de mise a jour non mesures.'&#xA;&#xA;WHERE IDExecution = @IDExecution;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NbLignesAvant"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbVersionsAvant"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbHistoriquesAvant"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::DateEffetChangement"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="10" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::IDExecution"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{5D0D6454-26D8-42BA-8EE8-1C51D0806EAF}"
+      DTS:From="Package\Actualisation Dimensions Reference"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Actualisation Dim_Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C109DEAA-627E-4D49-A922-FCFCC65E8E47}"
+      DTS:From="Package\Actualisation Dim_Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Actualisation Dim_Actif SCD2" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{556BCC54-E89C-419C-8F75-A383D4155227}"
+      DTS:From="Package\Actualisation Dim_Actif SCD2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Actualisation Fact_Evenement" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{3C47FD8A-1D69-4C02-B22B-9F12FFB18E03}"
+      DTS:From="Package\Actualisation Fact_Evenement"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Actualisation Fact_Alerte" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{5E9F2F06-9C98-4946-8601-EB37712C675F}"
+      DTS:From="Package\Debut Journal"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Actualisation Dimensions Reference" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{4AA6BB7C-77DA-4155-AF5A-5A92E2562915}"
+      DTS:From="Package\Actualisation Fact_Alerte"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 5"
+      DTS:To="Package\Fin Journal" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="246,42"
+          Id="Package\Actualisation Dimensions Reference"
+          TopLeft="113,194" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Actualisation Dim_Date"
+          TopLeft="146,263" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="238,236">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27"
+              Start="0,0"
+              End="0,19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="216,42"
+          Id="Package\Actualisation Dim_Actif SCD2"
+          TopLeft="132,338" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="240,305">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="220,42"
+          Id="Package\Actualisation Fact_Evenement"
+          TopLeft="127,423" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="238.5,380">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="195,42"
+          Id="Package\Actualisation Fact_Alerte"
+          TopLeft="142,494" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="238.25,465">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29"
+              Start="0,0"
+              End="0,21.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145,42"
+          Id="Package\Debut Journal"
+          TopLeft="160,111" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="234.25,153">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41"
+              Start="0,0"
+              End="0,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Fin Journal"
+          TopLeft="166,572" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 5]"
+          TopLeft="239.5,536">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.5,36"
+              Start="0,0"
+              End="-8.5,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="-4,18" />
+                  <mssgle:LineSegment
+                    End="-4.5,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.5,18"
+                    Point2="-8.5,18"
+                    Point3="-8.5,22" />
+                  <mssgle:LineSegment
+                    End="-8.5,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
